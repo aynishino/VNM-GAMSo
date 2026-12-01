@@ -1,0 +1,41 @@
+# Ren'Py: arquivos compilados (gerados automaticamente a cada execução)
+*.rpyc
+*.rpymc
+*.rpyb
+cache/
+
+# Ren'Py: saves e progresso local de cada pessoa
+saves/
+*.save
+persistent
+
+# Ren'Py: logs e erros gerados ao rodar
+log.txt
+errors.txt
+traceback.txt
+files.txt
+image_cache.txt
+
+# Distribuições / builds
+dists/
+*-dists/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Arquivos de trabalho de arte (pesados)
+*.psd
+*.kra
+*.clip
+*.xcf
