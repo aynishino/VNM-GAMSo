@@ -9,7 +9,7 @@
 ##
 ## Clique esquerdo no slot: salva/carrega.  Delete (ou botão direito do controle): apaga o save.
 
-define SAVE_FUNDO = "gui/save/fundo.jpg"          # textura escura + painel vermelho + linhas
+define SAVE_FUNDO = "gui/save/fundo.png"          # textura escura + painel vermelho + linhas
 define SAVE_PERSONAGEM = "gui/save/claudia.png"   # troque para usar outra personagem na tela de load
 
 ## Tamanho da miniatura do save (16:9, cabe dentro do slot)

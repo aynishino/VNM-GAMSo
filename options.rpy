@@ -69,6 +69,9 @@ init python:
 
 define config.main_menu_music = "menuMusic.ogg"
 
+## Ao apertar Esc durante o jogo, abre sempre as Preferências.
+define config.game_menu_action = ShowMenu("preferences")
+
 
 ## Transitions #################################################################
 ##

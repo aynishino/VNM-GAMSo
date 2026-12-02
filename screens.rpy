@@ -625,7 +625,7 @@ screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots_load(_("Load"))
 
 
 ## Substituída pela nova tela em tela_save.rpy (screen file_slots)
