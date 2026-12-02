@@ -94,26 +94,27 @@ style frame:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
-screen say(who, what):
-    style_prefix "say"
+## Substituída pela nova tela em tela_jogo.rpy
+#screen say(who, what):
+#    style_prefix "say"
 
-    window:
-        id "window"
+#    window:
+#        id "window"
 
-        if who is not None:
+#        if who is not None:
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
+#            window:
+#                id "namebox"
+#                style "namebox"
+#                text who id "who"
 
-        text what id "what"
+#        text what id "what"
 
 
-    ## If there's a side image, display it above the text. Do not display on the
-    ## phone variant - there's no room.
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+#    ## If there's a side image, display it above the text. Do not display on the
+#    ## phone variant - there's no room.
+#    if not renpy.variant("small"):
+#        add SideImage() xalign 0.0 yalign 1.0
 
 
 ## Make the namebox available for styling through the Character object.
@@ -204,12 +205,13 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
-screen choice(items):
-    style_prefix "choice"
+## Substituída pela nova tela em tela_escolhas.rpy
+#screen choice(items):
+#    style_prefix "choice"
 
-    vbox:
-        for i in items:
-            textbutton i.caption action i.action
+#    vbox:
+#        for i in items:
+#            textbutton i.caption action i.action
 
 
 style choice_vbox is vbox
@@ -237,27 +239,28 @@ style choice_button_text is default:
 ## The quick menu is displayed in-game to provide easy access to the out-of-game
 ## menus.
 
-screen quick_menu():
+## Substituída pela nova tela em tela_jogo.rpy
+#screen quick_menu():
 
-    ## Ensure this appears on top of other screens.
-    zorder 100
+#    ## Ensure this appears on top of other screens.
+#    zorder 100
 
-    if quick_menu:
+#    if quick_menu:
 
-        hbox:
-            style_prefix "quick"
+#        hbox:
+#            style_prefix "quick"
 
-            xalign 0.5
-            yalign 1.0
+#            xalign 0.5
+#            yalign 1.0
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+#            textbutton _("Back") action Rollback()
+#            textbutton _("History") action ShowMenu('history')
+#            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+#            textbutton _("Auto") action Preference("auto-forward", "toggle")
+#            textbutton _("Save") action ShowMenu('save')
+#            textbutton _("Q.Save") action QuickSave()
+#            textbutton _("Q.Load") action QuickLoad()
+#            textbutton _("Prefs") action ShowMenu('preferences')
             
 
 
@@ -757,87 +760,88 @@ style slot_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
-screen preferences():
-
-    tag menu
-
-    #vbox:
-    #    xalign 0.5
-    use game_menu(_("Preferences"), scroll="viewport"):
-        
-        vbox:
-    #        text "Preferences" size 80 color gui.accent_color
-            hbox:
-                box_wrap True
-
-                if renpy.variant("pc") or renpy.variant("web"):
-
-                    vbox:
-                        style_prefix "radio"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
-
-                vbox:
-                    style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
-
-                ## Additional vboxes of type "radio_pref" or "check_pref" can be
-                ## added here, to add additional creator-defined preferences.
-
-            null height (4 * gui.pref_spacing)
-
-            hbox:
-                style_prefix "slider"
-                box_wrap True
-
-                vbox:
-
-                    label _("Text Speed")
-
-                    bar value Preference("text speed")
-
-                    label _("Auto-Forward Time")
-
-                    bar value Preference("auto-forward time")
-
-                vbox:
-
-                    if config.has_music:
-                        label _("Music Volume")
-
-                        hbox:
-                            bar value Preference("music volume")
-
-                    if config.has_sound:
-
-                        label _("Sound Volume")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Test") action Play("sound", config.sample_sound)
-
-
-                    if config.has_voice:
-                        label _("Voice Volume")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
-
-                    if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
-
-                        textbutton _("Mute All"):
-                            action Preference("all mute", "toggle")
-                            style "mute_all_button"
+## Substituída pela nova tela em tela_preferencias.rpy (screen preferences)
+#screen preferences():
+#
+#    tag menu
+#
+#    #vbox:
+#    #    xalign 0.5
+#    use game_menu(_("Preferences"), scroll="viewport"):
+#        
+#        vbox:
+#    #        text "Preferences" size 80 color gui.accent_color
+#            hbox:
+#                box_wrap True
+#
+#                if renpy.variant("pc") or renpy.variant("web"):
+#
+#                    vbox:
+#                        style_prefix "radio"
+#                        label _("Display")
+#                        textbutton _("Window") action Preference("display", "window")
+#                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+#
+#                vbox:
+#                    style_prefix "check"
+#                    label _("Skip")
+#                    textbutton _("Unseen Text") action Preference("skip", "toggle")
+#                    textbutton _("After Choices") action Preference("after choices", "toggle")
+#                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+#
+#                ## Additional vboxes of type "radio_pref" or "check_pref" can be
+#                ## added here, to add additional creator-defined preferences.
+#
+#            null height (4 * gui.pref_spacing)
+#
+#            hbox:
+#                style_prefix "slider"
+#                box_wrap True
+#
+#                vbox:
+#
+#                    label _("Text Speed")
+#
+#                    bar value Preference("text speed")
+#
+#                    label _("Auto-Forward Time")
+#
+#                    bar value Preference("auto-forward time")
+#
+#                vbox:
+#
+#                    if config.has_music:
+#                        label _("Music Volume")
+#
+#                        hbox:
+#                            bar value Preference("music volume")
+#
+#                    if config.has_sound:
+#
+#                        label _("Sound Volume")
+#
+#                        hbox:
+#                            bar value Preference("sound volume")
+#
+#                            if config.sample_sound:
+#                                textbutton _("Test") action Play("sound", config.sample_sound)
+#
+#
+#                    if config.has_voice:
+#                        label _("Voice Volume")
+#
+#                        hbox:
+#                            bar value Preference("voice volume")
+#
+#                            if config.sample_voice:
+#                                textbutton _("Test") action Play("voice", config.sample_voice)
+#
+#                    if config.has_music or config.has_sound or config.has_voice:
+#                        null height gui.pref_spacing
+#
+#                        textbutton _("Mute All"):
+#                            action Preference("all mute", "toggle")
+#                            style "mute_all_button"
        
 style pref_label is gui_label
 style pref_label_text is gui_label_text

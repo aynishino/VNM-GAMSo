@@ -1,25 +1,26 @@
 ﻿# The script of the game goes in this file.
 define choice_button_color = "red"
 # The game starts here.
-init -1:
-    # FancyText: To use this say screen, you need to add the three parameters exactly as given!
-    screen say(who, what, slow_effect = slow_typewriter, slow_effect_delay = 0, always_effect = None):
-        style_prefix "say"
+## Substituída pela screen say de tela_jogo.rpy (que já usa fancytext)
+#init -1:
+#    # FancyText: To use this say screen, you need to add the three parameters exactly as given!
+#    screen say(who, what, slow_effect = slow_typewriter, slow_effect_delay = 0, always_effect = None):
+#        style_prefix "say"
 
-        window:
-            id "window"
+#        window:
+#            id "window"
 
-            if who is not None:
+#            if who is not None:
 
-                window:
-                    id "namebox"
-                    style "namebox"
-                    text who id "who"
+#                window:
+#                    id "namebox"
+#                    style "namebox"
+#                    text who id "who"
             
-            # FancyText: Here's where all the magic happens.
-            # Replace your usual "text" statement with "fancytext" to enable
-            # some fancy effects on text display.
-            fancytext what id "what" slow_effect slow_effect slow_effect_delay slow_effect_delay always_effect always_effect
+#            # FancyText: Here's where all the magic happens.
+#            # Replace your usual "text" statement with "fancytext" to enable
+#            # some fancy effects on text display.
+#            fancytext what id "what" slow_effect slow_effect slow_effect_delay slow_effect_delay always_effect always_effect
 
 
 
