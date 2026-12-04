@@ -577,27 +577,28 @@ style return_button:
 ## There's nothing special about this screen, and hence it also serves as an
 ## example of how to make a custom screen.
 
-screen about():
-
-    tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("About"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+## Substituída pela nova tela em tela_sobre.rpy
+#screen about():
+#
+#    tag menu
+#
+#    ## This use statement includes the game_menu screen inside this one. The
+#    ## vbox child is then included inside the viewport inside the game_menu
+#    ## screen.
+#    use game_menu(_("About"), scroll="viewport"):
+#
+#        style_prefix "about"
+#
+#        vbox:
+#
+#            label "[config.name!t]"
+#            text _("Version [config.version!t]\n")
+#
+#            ## gui.about is usually set in options.rpy.
+#            if gui.about:
+#                text "[gui.about!t]\n"
+#
+#            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
@@ -1180,37 +1181,38 @@ style help_label_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#confirm
 
-screen confirm(message, yes_action, no_action):
-
-    ## Ensure other screens do not get input while this screen is displayed.
-    modal True
-
-    zorder 200
-
-    style_prefix "confirm"
-
-    add "gui/overlay/confirm.png"
-
-    frame:
-
-        vbox:
-            xalign .5
-            yalign .5
-            spacing 45
-
-            label _(message):
-                style "confirm_prompt"
-                xalign 0.5
-
-            hbox:
-                xalign 0.5
-                spacing 150
-
-                textbutton _("Yes") action yes_action
-                textbutton _("No") action no_action
-
-    ## Right-click and escape answer "no".
-    key "game_menu" action no_action
+## Substituída pela nova tela em tela_aviso.rpy
+#screen confirm(message, yes_action, no_action):
+#
+#    ## Ensure other screens do not get input while this screen is displayed.
+#    modal True
+#
+#    zorder 200
+#
+#    style_prefix "confirm"
+#
+#    add "gui/overlay/confirm.png"
+#
+#    frame:
+#
+#        vbox:
+#            xalign .5
+#            yalign .5
+#            spacing 45
+#
+#            label _(message):
+#                style "confirm_prompt"
+#                xalign 0.5
+#
+#            hbox:
+#                xalign 0.5
+#                spacing 150
+#
+#                textbutton _("Yes") action yes_action
+#                textbutton _("No") action no_action
+#
+#    ## Right-click and escape answer "no".
+#    key "game_menu" action no_action
 
 
 style confirm_frame is gui_frame
