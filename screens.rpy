@@ -94,26 +94,27 @@ style frame:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
-screen say(who, what):
-    style_prefix "say"
+## Substituída pela nova tela em tela_jogo.rpy
+#screen say(who, what):
+#    style_prefix "say"
 
-    window:
-        id "window"
+#    window:
+#        id "window"
 
-        if who is not None:
+#        if who is not None:
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
+#            window:
+#                id "namebox"
+#                style "namebox"
+#                text who id "who"
 
-        text what id "what"
+#        text what id "what"
 
 
-    ## If there's a side image, display it above the text. Do not display on the
-    ## phone variant - there's no room.
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+#    ## If there's a side image, display it above the text. Do not display on the
+#    ## phone variant - there's no room.
+#    if not renpy.variant("small"):
+#        add SideImage() xalign 0.0 yalign 1.0
 
 
 ## Make the namebox available for styling through the Character object.
@@ -171,19 +172,20 @@ style say_dialogue:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#input
 
-screen input(prompt):
-    style_prefix "input"
-
-    window:
-
-        vbox:
-            xanchor gui.dialogue_text_xalign
-            xpos gui.dialogue_xpos
-            xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
-
-            text prompt style "input_prompt"
-            input id "input"
+## Substituída pela nova tela em tela_nome.rpy
+#screen input(prompt):
+#    style_prefix "input"
+#
+#    window:
+#
+#        vbox:
+#            xanchor gui.dialogue_text_xalign
+#            xpos gui.dialogue_xpos
+#            xsize gui.dialogue_width
+#            ypos gui.dialogue_ypos
+#
+#            text prompt style "input_prompt"
+#            input id "input"
 
 style input_prompt is default
 
@@ -204,12 +206,13 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
-screen choice(items):
-    style_prefix "choice"
+## Substituída pela nova tela em tela_escolhas.rpy
+#screen choice(items):
+#    style_prefix "choice"
 
-    vbox:
-        for i in items:
-            textbutton i.caption action i.action
+#    vbox:
+#        for i in items:
+#            textbutton i.caption action i.action
 
 
 style choice_vbox is vbox
@@ -237,27 +240,28 @@ style choice_button_text is default:
 ## The quick menu is displayed in-game to provide easy access to the out-of-game
 ## menus.
 
-screen quick_menu():
+## Substituída pela nova tela em tela_jogo.rpy
+#screen quick_menu():
 
-    ## Ensure this appears on top of other screens.
-    zorder 100
+#    ## Ensure this appears on top of other screens.
+#    zorder 100
 
-    if quick_menu:
+#    if quick_menu:
 
-        hbox:
-            style_prefix "quick"
+#        hbox:
+#            style_prefix "quick"
 
-            xalign 0.5
-            yalign 1.0
+#            xalign 0.5
+#            yalign 1.0
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+#            textbutton _("Back") action Rollback()
+#            textbutton _("History") action ShowMenu('history')
+#            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+#            textbutton _("Auto") action Preference("auto-forward", "toggle")
+#            textbutton _("Save") action ShowMenu('save')
+#            textbutton _("Q.Save") action QuickSave()
+#            textbutton _("Q.Load") action QuickLoad()
+#            textbutton _("Prefs") action ShowMenu('preferences')
             
 
 
@@ -364,31 +368,32 @@ style navigation_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
-screen main_menu():
-
-    ## This ensures that any other menu screen is replaced.
-    tag menu
-
-    add gui.main_menu_background
-
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
-
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
+## Substituída pela versão com "plaquinhas" em menu_placas.rpy.
+#screen main_menu():
+#
+#    ## This ensures that any other menu screen is replaced.
+#    tag menu
+#
+#    add gui.main_menu_background
+#
+#    ## This empty frame darkens the main menu.
+#    frame:
+#        style "main_menu_frame"
+#
+#    ## The use statement includes another screen inside this one. The actual
+#    ## contents of the main menu are in the navigation screen.
+#    use navigation
+#
+#    if gui.show_name:
+#
+#        vbox:
+#            style "main_menu_vbox"
+#
+#            text "[config.name!t]":
+#                style "main_menu_title"
+#
+#            text "[config.version]":
+#                style "main_menu_version"
 
 
 style main_menu_frame is empty
@@ -573,27 +578,28 @@ style return_button:
 ## There's nothing special about this screen, and hence it also serves as an
 ## example of how to make a custom screen.
 
-screen about():
-
-    tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("About"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+## Substituída pela nova tela em tela_sobre.rpy
+#screen about():
+#
+#    tag menu
+#
+#    ## This use statement includes the game_menu screen inside this one. The
+#    ## vbox child is then included inside the viewport inside the game_menu
+#    ## screen.
+#    use game_menu(_("About"), scroll="viewport"):
+#
+#        style_prefix "about"
+#
+#        vbox:
+#
+#            label "[config.name!t]"
+#            text _("Version [config.version!t]\n")
+#
+#            ## gui.about is usually set in options.rpy.
+#            if gui.about:
+#                text "[gui.about!t]\n"
+#
+#            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
@@ -624,96 +630,97 @@ screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots_load(_("Load"))
 
 
-screen file_slots(title):
-
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
-
-    use game_menu(title):
-
-        fixed:
-
-            ## This ensures the input will get the enter event before any of the
-            ## buttons do.
-            order_reverse True
-
-            ## The page name, which can be edited by clicking on a button.
-            button:
-                style "page_label"
-
-                key_events True
-                xalign 0.5
-                action page_name_value.Toggle()
-
-                input:
-                    style "page_label_text"
-                    value page_name_value
-
-            ## The grid of file slots.
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
-
-                xalign 0.5
-                yalign 0.5
-
-                spacing gui.slot_spacing
-
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
-
-                    $ slot = i + 1
-
-                    button:
-                        action FileAction(slot)
-
-                        has vbox
-
-                        add FileScreenshot(slot) xalign 0.5
-
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
-                            style "slot_time_text"
-
-                        text FileSaveName(slot):
-                            style "slot_name_text"
-
-                        key "save_delete" action FileDelete(slot)
-
-            ## Buttons to access other pages.
-            vbox:
-                style_prefix "page"
-
-                xalign 0.5
-                yalign 1.0
-
-                hbox:
-                    xalign 0.5
-
-                    spacing gui.page_spacing
-
-                    textbutton _("<") action FilePagePrevious()
-
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
-
-                    ## range(1, 10) gives the numbers from 1 to 9.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("Upload Sync"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("Download Sync"):
-                            action DownloadSync()
-                            xalign 0.5
+## Substituída pela nova tela em tela_save.rpy (screen file_slots)
+#screen file_slots(title):
+#
+#    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
+#
+#    use game_menu(title):
+#
+#        fixed:
+#
+#            ## This ensures the input will get the enter event before any of the
+#            ## buttons do.
+#            order_reverse True
+#
+#            ## The page name, which can be edited by clicking on a button.
+#            button:
+#                style "page_label"
+#
+#                key_events True
+#                xalign 0.5
+#                action page_name_value.Toggle()
+#
+#                input:
+#                    style "page_label_text"
+#                    value page_name_value
+#
+#            ## The grid of file slots.
+#            grid gui.file_slot_cols gui.file_slot_rows:
+#                style_prefix "slot"
+#
+#                xalign 0.5
+#                yalign 0.5
+#
+#                spacing gui.slot_spacing
+#
+#                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+#
+#                    $ slot = i + 1
+#
+#                    button:
+#                        action FileAction(slot)
+#
+#                        has vbox
+#
+#                        add FileScreenshot(slot) xalign 0.5
+#
+#                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+#                            style "slot_time_text"
+#
+#                        text FileSaveName(slot):
+#                            style "slot_name_text"
+#
+#                        key "save_delete" action FileDelete(slot)
+#
+#            ## Buttons to access other pages.
+#            vbox:
+#                style_prefix "page"
+#
+#                xalign 0.5
+#                yalign 1.0
+#
+#                hbox:
+#                    xalign 0.5
+#
+#                    spacing gui.page_spacing
+#
+#                    textbutton _("<") action FilePagePrevious()
+#
+#                    if config.has_autosave:
+#                        textbutton _("{#auto_page}A") action FilePage("auto")
+#
+#                    if config.has_quicksave:
+#                        textbutton _("{#quick_page}Q") action FilePage("quick")
+#
+#                    ## range(1, 10) gives the numbers from 1 to 9.
+#                    for page in range(1, 10):
+#                        textbutton "[page]" action FilePage(page)
+#
+#                    textbutton _(">") action FilePageNext()
+#
+#                if config.has_sync:
+#                    if CurrentScreenName() == "save":
+#                        textbutton _("Upload Sync"):
+#                            action UploadSync()
+#                            xalign 0.5
+#                    else:
+#                        textbutton _("Download Sync"):
+#                            action DownloadSync()
+#                            xalign 0.5
 
 
 style page_label is gui_label
@@ -755,87 +762,88 @@ style slot_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
-screen preferences():
-
-    tag menu
-
-    #vbox:
-    #    xalign 0.5
-    use game_menu(_("Preferences"), scroll="viewport"):
-        
-        vbox:
-    #        text "Preferences" size 80 color gui.accent_color
-            hbox:
-                box_wrap True
-
-                if renpy.variant("pc") or renpy.variant("web"):
-
-                    vbox:
-                        style_prefix "radio"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
-
-                vbox:
-                    style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
-
-                ## Additional vboxes of type "radio_pref" or "check_pref" can be
-                ## added here, to add additional creator-defined preferences.
-
-            null height (4 * gui.pref_spacing)
-
-            hbox:
-                style_prefix "slider"
-                box_wrap True
-
-                vbox:
-
-                    label _("Text Speed")
-
-                    bar value Preference("text speed")
-
-                    label _("Auto-Forward Time")
-
-                    bar value Preference("auto-forward time")
-
-                vbox:
-
-                    if config.has_music:
-                        label _("Music Volume")
-
-                        hbox:
-                            bar value Preference("music volume")
-
-                    if config.has_sound:
-
-                        label _("Sound Volume")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Test") action Play("sound", config.sample_sound)
-
-
-                    if config.has_voice:
-                        label _("Voice Volume")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
-
-                    if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
-
-                        textbutton _("Mute All"):
-                            action Preference("all mute", "toggle")
-                            style "mute_all_button"
+## Substituída pela nova tela em tela_preferencias.rpy (screen preferences)
+#screen preferences():
+#
+#    tag menu
+#
+#    #vbox:
+#    #    xalign 0.5
+#    use game_menu(_("Preferences"), scroll="viewport"):
+#        
+#        vbox:
+#    #        text "Preferences" size 80 color gui.accent_color
+#            hbox:
+#                box_wrap True
+#
+#                if renpy.variant("pc") or renpy.variant("web"):
+#
+#                    vbox:
+#                        style_prefix "radio"
+#                        label _("Display")
+#                        textbutton _("Window") action Preference("display", "window")
+#                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+#
+#                vbox:
+#                    style_prefix "check"
+#                    label _("Skip")
+#                    textbutton _("Unseen Text") action Preference("skip", "toggle")
+#                    textbutton _("After Choices") action Preference("after choices", "toggle")
+#                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+#
+#                ## Additional vboxes of type "radio_pref" or "check_pref" can be
+#                ## added here, to add additional creator-defined preferences.
+#
+#            null height (4 * gui.pref_spacing)
+#
+#            hbox:
+#                style_prefix "slider"
+#                box_wrap True
+#
+#                vbox:
+#
+#                    label _("Text Speed")
+#
+#                    bar value Preference("text speed")
+#
+#                    label _("Auto-Forward Time")
+#
+#                    bar value Preference("auto-forward time")
+#
+#                vbox:
+#
+#                    if config.has_music:
+#                        label _("Music Volume")
+#
+#                        hbox:
+#                            bar value Preference("music volume")
+#
+#                    if config.has_sound:
+#
+#                        label _("Sound Volume")
+#
+#                        hbox:
+#                            bar value Preference("sound volume")
+#
+#                            if config.sample_sound:
+#                                textbutton _("Test") action Play("sound", config.sample_sound)
+#
+#
+#                    if config.has_voice:
+#                        label _("Voice Volume")
+#
+#                        hbox:
+#                            bar value Preference("voice volume")
+#
+#                            if config.sample_voice:
+#                                textbutton _("Test") action Play("voice", config.sample_voice)
+#
+#                    if config.has_music or config.has_sound or config.has_voice:
+#                        null height gui.pref_spacing
+#
+#                        textbutton _("Mute All"):
+#                            action Preference("all mute", "toggle")
+#                            style "mute_all_button"
        
 style pref_label is gui_label
 style pref_label_text is gui_label_text
@@ -916,42 +924,43 @@ style slider_vbox:
 ##
 ## https://www.renpy.org/doc/html/history.html
 
-screen history():
+## Substituída pela nova tela em tela_historico.rpy
+#screen history():
 
-    tag menu
+#    tag menu
 
-    ## Avoid predicting this screen, as it can be very large.
-    predict False
+#    ## Avoid predicting this screen, as it can be very large.
+#    predict False
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0):
+#    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0):
 
-        style_prefix "history"
+#        style_prefix "history"
 
-        for h in _history_list:
+#        for h in _history_list:
 
-            window:
+#            window:
 
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
+#                ## This lays things out properly if history_height is None.
+#                has fixed:
+#                    yfit True
 
-                if h.who:
+#                if h.who:
 
-                    label h.who:
-                        style "history_name"
-                        substitute False
+#                    label h.who:
+#                        style "history_name"
+#                        substitute False
 
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
+#                        ## Take the color of the who text from the Character, if
+#                        ## set.
+#                        if "color" in h.who_args:
+#                            text_color h.who_args["color"]
 
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
-                    substitute False
+#                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+#                text what:
+#                    substitute False
 
-        if not _history_list:
-            label _("The dialogue history is empty.")
+#        if not _history_list:
+#            label _("The dialogue history is empty.")
 
 
 ## This determines what tags are allowed to be displayed on the history screen.
@@ -1173,37 +1182,38 @@ style help_label_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#confirm
 
-screen confirm(message, yes_action, no_action):
-
-    ## Ensure other screens do not get input while this screen is displayed.
-    modal True
-
-    zorder 200
-
-    style_prefix "confirm"
-
-    add "gui/overlay/confirm.png"
-
-    frame:
-
-        vbox:
-            xalign .5
-            yalign .5
-            spacing 45
-
-            label _(message):
-                style "confirm_prompt"
-                xalign 0.5
-
-            hbox:
-                xalign 0.5
-                spacing 150
-
-                textbutton _("Yes") action yes_action
-                textbutton _("No") action no_action
-
-    ## Right-click and escape answer "no".
-    key "game_menu" action no_action
+## Substituída pela nova tela em tela_aviso.rpy
+#screen confirm(message, yes_action, no_action):
+#
+#    ## Ensure other screens do not get input while this screen is displayed.
+#    modal True
+#
+#    zorder 200
+#
+#    style_prefix "confirm"
+#
+#    add "gui/overlay/confirm.png"
+#
+#    frame:
+#
+#        vbox:
+#            xalign .5
+#            yalign .5
+#            spacing 45
+#
+#            label _(message):
+#                style "confirm_prompt"
+#                xalign 0.5
+#
+#            hbox:
+#                xalign 0.5
+#                spacing 150
+#
+#                textbutton _("Yes") action yes_action
+#                textbutton _("No") action no_action
+#
+#    ## Right-click and escape answer "no".
+#    key "game_menu" action no_action
 
 
 style confirm_frame is gui_frame
