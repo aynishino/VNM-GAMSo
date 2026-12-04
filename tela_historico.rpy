@@ -61,9 +61,13 @@ style hist_narracao is hist_fala:
     italic True
 
 style hist_barra:
+    bar_vertical True
+    bar_invert True
     xsize 14
     base_bar Frame("gui/historico/barra_trilho.png", 0, 0, 0, 0)
-    thumb Frame("gui/historico/barra_cursor.png", 0, 4, 0, 4)
+    ## O cursor tem altura mínima: com histórico longo o tamanho proporcional
+    ## ficava de poucos pixels e a barra vermelha sumia.
+    thumb Window(Null(), background=Frame("gui/historico/barra_cursor.png", 0, 4, 0, 4), xfill=True, yminimum=70)
 
 style hist_retornar:
     xysize (425, 120)
