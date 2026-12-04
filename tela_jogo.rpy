@@ -241,6 +241,6 @@ screen menu_jogo():
 
             ## fita adesiva na primeira e na última
             if i == 0:
-                add "gui/jogo/fita_1.png" anchor (0.5, 0.5) pos (18, 1) at fita_tf(0.16 + 0.36)
+                add "gui/jogo/fita_1.png" anchor (0.5, 0.5) pos (18, 14) at fita_tf(0.16 + 0.36)
             elif i == 4:
                 add "gui/jogo/fita_5.png" anchor (0.5, 0.5) pos (392 + desvios[4], 1) at fita_tf(0.16 + 4 * 0.08 + 0.36)
