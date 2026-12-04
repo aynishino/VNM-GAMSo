@@ -172,19 +172,20 @@ style say_dialogue:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#input
 
-screen input(prompt):
-    style_prefix "input"
-
-    window:
-
-        vbox:
-            xanchor gui.dialogue_text_xalign
-            xpos gui.dialogue_xpos
-            xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
-
-            text prompt style "input_prompt"
-            input id "input"
+## Substituída pela nova tela em tela_nome.rpy
+#screen input(prompt):
+#    style_prefix "input"
+#
+#    window:
+#
+#        vbox:
+#            xanchor gui.dialogue_text_xalign
+#            xpos gui.dialogue_xpos
+#            xsize gui.dialogue_width
+#            ypos gui.dialogue_ypos
+#
+#            text prompt style "input_prompt"
+#            input id "input"
 
 style input_prompt is default
 

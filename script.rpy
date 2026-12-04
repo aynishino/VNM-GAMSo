@@ -27,6 +27,9 @@ define choice_button_color = "red"
 
 label start:
 
+    ## sem o selo "DIA" nem Auto/Skip até os nomes serem definidos
+    $ quick_menu = False
+
     show text "Disclaimer" at truecenter
     with dissolve
     pause 1
@@ -58,20 +61,25 @@ label start:
     #jump start_minigame
 
     python:
-        nome1 = renpy.input("Qual o nome do jogador azul?")
+        jogador_ativo = "azul"
+        nome1 = renpy.input("Qual o nome do jogador {color=[COR_AZUL]}azul{/color}?", length=14)
         nome1 = nome1.strip() or "Azul"
-        nome2 = renpy.input("Qual o nome do jogador laranja?")
+        jogador_ativo = "laranja"
+        nome2 = renpy.input("Qual o nome do jogador {color=[COR_LARANJA]}laranja{/color}?", length=14)
         nome2 = nome2.strip() or "Laranja"
     if nome1 == nome2:
         n "Vocês estão de brincadeira comigo? {p} Por favor, escolha um nome melhor."
         python:
-            nome2 = renpy.input("Qual o nome do jogador laranja?")
+            jogador_ativo = "laranja"
+            nome2 = renpy.input("Qual o nome do jogador {color=[COR_LARANJA]}laranja{/color}?", length=14)
             nome2 = nome2.strip() or "Laranja"
     if nome1 == nome2:
         with vpunch
         n "Ok!{w} Vocês que se virem para saber quem é quem!"
         $ doppelganger = True
         achieve Doppelganger
+
+    $ quick_menu = True
 
     if nome1 == "GAMSo" or nome2 == "GAMSo":
         play sound "honk.ogg"
