@@ -6,19 +6,10 @@ style char_name2_style:
     ypos 10
     color "#f56300"
 
+## O texto "Jogador: nome" ficava atrás do selo "DIA" da tela de jogo (tela_jogo.rpy).
+## A tela continua existindo (os roteiros ainda fazem show/hide dela), mas não desenha mais nada.
 screen char_name_screen(message, jogador, okay=Return(True), cancel=Return(False)):
-    if jogador1:
-        #add "jogador1.png"
-        vbox:
-            style "char_name1_style"
-            xalign 0.04
-            text "{color=#1338BE}Jogador: [message]{/color}" 
-    else:
-        #add "jogador2.png"
-        vbox:
-            style "char_name2_style"
-            xalign 0.04
-            text "{color=#f56300}Jogador: [message]{/color}"
+    null
 
 screen energy_screen(message, jogador, okay=Return(True), cancel=Return(False)):
     if jogador1:

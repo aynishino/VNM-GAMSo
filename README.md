@@ -8,6 +8,17 @@ Puclicado no Itch.io!
 
 [Jogue aqui](https://gustakowai.itch.io/vnm)
 
+## Estrutura do projeto
+
+- `script.rpy`, `options.rpy`, `gui.rpy`: ponto de entrada e configurações do Ren'Py.
+- `00_sistema/`: definições base (personagens, variáveis padrão, transições, conquistas). O prefixo `00_` faz essa pasta ser lida primeiro; não renomeie, pois comandos como `achieve` precisam estar registrados antes dos roteiros.
+- `scripts/`: roteiros (prólogo, dias de cada personagem, investigação, último dia, etc.).
+- `telas/`: telas e interface (menu, jogo, save/load, preferências, histórico, avisos...).
+- `docs/`: anotações (cenas, personagens, guia de investigação).
+- `audio/`, `images/`, `gui/`, `fonts/`: recursos.
+- `Ren-Py-FancyText-master/`, `minigame/`, `music_room/`, `tl/`: bibliotecas e módulos próprios.
+
+
 Objetivos concluídos na semana 09/01-16/01:
 
 - Transferencia do jogo para o Ren'Py
